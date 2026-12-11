@@ -465,6 +465,22 @@ h1, h2, h3, .brand-name {
   border-color: var(--cyan);
 }
 
+.auto-urgency-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 41px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(5, 8, 20, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.urgency-hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;

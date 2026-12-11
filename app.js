@@ -1,35 +1,44 @@
 const STORAGE_KEY = "somnior_tasks_v1";
 
-const DEFAULT_TASKS = [
-  {
-    id: "t1",
-    title: "Venture Activity",
-    priority: "high",
-    dueDate: "2026-11-15",
-    done: false,
-    steps: [
-      { id: "s1", text: "Review problem statement & survey data", done: true },
-      { id: "s2", text: "Draft slides for financial projections", done: false },
-      { id: "s3", text: "Rehearse pitch with team", done: false }
-    ]
-  },
-  {
-    id: "t2",
-    title: "Study for Quiz",
-    priority: "medium",
-    dueDate: "2026-11-21",
-    done: false,
-    steps: []
-  },
-  {
-    id: "t3",
-    title: "Data Struct Activity",
-    priority: "low",
-    dueDate: "2026-11-25",
-    done: false,
-    steps: []
-  }
-];
+function offsetDate(days) {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + days);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function getDefaultTasks() {
+  return [
+    {
+      id: "t1",
+      title: "Venture Activity",
+      dueDate: offsetDate(1),
+      done: false,
+      steps: [
+        { id: "s1", text: "Review problem statement & survey data", done: true },
+        { id: "s2", text: "Draft slides for financial projections", done: false },
+        { id: "s3", text: "Rehearse pitch with team", done: false }
+      ]
+    },
+    {
+      id: "t2",
+      title: "Study for Quiz",
+      dueDate: offsetDate(5),
+      done: false,
+      steps: []
+    },
+    {
+      id: "t3",
+      title: "Data Struct Activity",
+      dueDate: offsetDate(12),
+      done: false,
+      steps: []
+    }
+  ];
+}
 
 let tasks = loadTasks();
 let activeFilter = "all";
@@ -40,16 +49,45 @@ const progressPercentEl = document.getElementById("progressPercent");
 const progressFillEl = document.getElementById("progressFill");
 const taskForm = document.getElementById("taskForm");
 const taskTitleInput = document.getElementById("taskTitle");
-const taskPriorityInput = document.getElementById("taskPriority");
 const taskDueInput = document.getElementById("taskDue");
+const autoUrgencyPreviewEl = document.getElementById("autoUrgencyPreview");
 const resetDemoBtn = document.getElementById("resetDemoBtn");
 const tabButtons = document.querySelectorAll(".tab-btn");
 const navToggle = document.getElementById("navToggle");
 const navLinks = document.getElementById("navLinks");
 
 // Set default date in form to tomorrow
-const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
-if (taskDueInput) taskDueInput.value = tomorrow;
+const tomorrow = offsetDate(1);
+if (taskDueInput) {
+  taskDueInput.value = tomorrow;
+  updateUrgencyPreview();
+  taskDueInput.addEventListener("input", updateUrgencyPreview);
+}
+
+function computeUrgencyFromDueDate(isoDate) {
+  if (!isoDate) return "medium";
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const due = new Date(`${isoDate}T00:00:00`);
+  if (Number.isNaN(due.getTime())) return "medium";
+  const diffDays = Math.ceil((due - today) / 86400000);
+  if (diffDays <= 3) return "high";
+  if (diffDays <= 7) return "medium";
+  return "low";
+}
+
+function updateUrgencyPreview() {
+  if (!autoUrgencyPreviewEl || !taskDueInput) return;
+  const urgency = computeUrgencyFromDueDate(taskDueInput.value);
+  const label = urgency.charAt(0).toUpperCase() + urgency.slice(1);
+  const hint =
+    urgency === "high"
+      ? "≤ 3 days"
+      : urgency === "medium"
+        ? "4–7 days"
+        : "8+ days";
+  autoUrgencyPreviewEl.innerHTML = `<span class="badge badge-${urgency}">${label}</span><span class="urgency-hint">${hint}</span>`;
+}
 
 // Mobile nav toggle
 if (navToggle && navLinks) {
@@ -69,11 +107,11 @@ if (navToggle && navLinks) {
 function loadTasks() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(DEFAULT_TASKS);
+    if (!raw) return getDefaultTasks();
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : structuredClone(DEFAULT_TASKS);
+    return Array.isArray(parsed) ? parsed : getDefaultTasks();
   } catch {
-    return structuredClone(DEFAULT_TASKS);
+    return getDefaultTasks();
   }
 }
 
@@ -99,7 +137,11 @@ function generateStepsForTask(title) {
 
 function getFilteredTasks() {
   const priorityRank = { high: 0, medium: 1, low: 2 };
-  const sorted = [...tasks].sort((a, b) => {
+  const enriched = tasks.map((t) => ({
+    ...t,
+    priority: computeUrgencyFromDueDate(t.dueDate)
+  }));
+  const sorted = enriched.sort((a, b) => {
     if (a.done !== b.done) return a.done ? 1 : -1;
     if (a.dueDate !== b.dueDate) return a.dueDate.localeCompare(b.dueDate);
     return priorityRank[a.priority] - priorityRank[b.priority];
@@ -200,7 +242,6 @@ taskForm.addEventListener("submit", (e) => {
   tasks.unshift({
     id: `t-${Date.now()}`,
     title,
-    priority: taskPriorityInput.value,
     dueDate: taskDueInput.value || tomorrow,
     done: false,
     steps: []
@@ -212,7 +253,7 @@ taskForm.addEventListener("submit", (e) => {
 });
 
 resetDemoBtn.addEventListener("click", () => {
-  tasks = structuredClone(DEFAULT_TASKS);
+  tasks = getDefaultTasks();
   saveTasks();
   renderTasks();
 });

@@ -162,16 +162,15 @@
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label for="taskPriority">Priority</label>
-                <select id="taskPriority">
-                  <option value="high">High</option>
-                  <option value="medium" selected>Medium</option>
-                  <option value="low">Low</option>
-                </select>
-              </div>
-              <div class="form-group">
                 <label for="taskDue">Due Date</label>
                 <input type="date" id="taskDue" required />
+              </div>
+              <div class="form-group">
+                <label>Auto Urgency</label>
+                <div class="auto-urgency-preview" id="autoUrgencyPreview">
+                  <span class="badge badge-high">High</span>
+                  <span class="urgency-hint">≤ 3 days</span>
+                </div>
               </div>
             </div>
             <div class="form-actions">
@@ -232,8 +231,8 @@
         <div class="guide-grid">
           <div class="guide-step">
             <div class="step-num">01</div>
-            <h3>Capture &amp; Prioritize</h3>
-            <p>Add your upcoming quizzes, projects, and lab activities with their due dates and priority levels (`High`, `Medium`, `Low`).</p>
+            <h3>Capture &amp; Auto-Prioritize</h3>
+            <p>Add your upcoming quizzes, projects, and lab activities with their due dates—Somnior automatically assigns urgency (High, Medium, Low) and sorts by nearest deadline.</p>
           </div>
           <div class="guide-step">
             <div class="step-num">02</div>
