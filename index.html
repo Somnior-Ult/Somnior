@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Somnior — Smart Assignment Planner for Students</title>
+  <meta name="description" content="Somnior helps university students manage tasks, deadlines, and schedules to beat procrastination and improve academic performance." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.png" alt="Somnior Logo" class="brand-logo" />
+        <span class="brand-name">Somnior</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#problem">Why Somnior</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#guide">User Guide</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#team">Team</a>
+        <a href="#demo" class="btn btn-sm btn-primary">Try Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">WMSU College of Computing Studies • BSIT</span>
+          <h1>Beat Procrastination. <span class="text-gradient">Master Your Deadlines.</span></h1>
+          <p class="hero-sub">
+            Somnior is a smart assignment planner built for university students. Organize academic tasks, prioritize deadlines, and break large projects into manageable daily steps.
+          </p>
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-primary">Try Interactive Demo</a>
+            <a href="#guide" class="btn btn-ghost">Read User Guide</a>
+          </div>
+          <div class="hero-meta">
+            <span>✓ Ad-Free</span>
+            <span>✓ Offline-Ready</span>
+            <span>✓ Freemium</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="logo-showcase">
+            <div class="logo-ring"></div>
+            <img src="assets/logo.png" alt="Somnior Eye Emblem" class="hero-logo-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem & Validation Stats -->
+    <section id="problem" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">The Problem</span>
+          <h2>Why Students Struggle With Deadlines</h2>
+          <p>
+            Generic calendars track dates, but they don't solve overwhelm or procrastination. Our 2026 student survey and interviews revealed clear gaps.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">71.4%</div>
+            <div class="stat-label">Frequently Procrastinate</div>
+            <p class="stat-note">Of 35 university students surveyed delay assignments until the last minute.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">74.3%</div>
+            <div class="stat-label">Cite Distractions</div>
+            <p class="stat-note">Social media, games, and notification overload derail study sessions.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">11 / 11</div>
+            <div class="stat-label">Confirm Problem Urgency</div>
+            <p class="stat-note">Every interviewed student agreed managing academic tasks is a critical need.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">86.66%</div>
+            <div class="stat-label">Venture Viability Index</div>
+            <p class="stat-note">Validated through prototype testing with 15 students (13 loved/liked the concept).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Key Features</span>
+          <h2>Designed to Keep You Moving Forward</h2>
+          <p>Built to be colorful, eye-pleasing, and focused on action—without ads or clutter.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon accent-red">⚡</div>
+            <h3>Smart Priority Sorting</h3>
+            <p>Automatically organizes tasks by urgency (<span class="badge badge-high">High</span>, <span class="badge badge-medium">Medium</span>, <span class="badge badge-low">Low</span>) and nearest due date.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon accent-cyan">🧩</div>
+            <h3>Break Into Steps</h3>
+            <p>Turn intimidating projects into small, daily action items tailored around your usual study schedule.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon accent-amber">⏰</div>
+            <h3>Due-Date Alarms</h3>
+            <p>Clear reminders and alarms before deadlines so important schoolwork never gets buried in notifications.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon accent-green">📈</div>
+            <h3>Visual Progress Tracking</h3>
+            <p>Watch your completion bar climb as you check off subtasks, reducing stress and building momentum.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive App Demo -->
+    <section id="demo" class="section">
+      <div class="container demo-layout">
+        <div class="demo-info">
+          <span class="eyebrow">Interactive Demo</span>
+          <h2>Try "My Tasks" Right Here</h2>
+          <p>
+            Test Somnior's core workflow directly in your browser. Your tasks are saved automatically in your browser's <code>localStorage</code>.
+          </p>
+
+          <form id="taskForm" class="task-form">
+            <h3>Add a New Assignment</h3>
+            <div class="form-group">
+              <label for="taskTitle">Task Name</label>
+              <input type="text" id="taskTitle" placeholder="e.g., Algorithms Lab Report" required maxlength="60" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority">
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="taskDue">Due Date</label>
+                <input type="date" id="taskDue" required />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Add Task</button>
+              <button type="button" id="resetDemoBtn" class="btn btn-ghost">Reset Sample Tasks</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Phone Frame Simulator -->
+        <div class="phone-wrapper">
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="app-topbar">
+                <div>
+                  <span class="app-brand">Somnior</span>
+                  <h3>My Tasks</h3>
+                </div>
+                <span class="app-count" id="taskCounter">0 tasks</span>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-header">
+                  <span>Overall Progress</span>
+                  <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+              </div>
+
+              <div class="app-tabs" role="tablist">
+                <button class="tab-btn active" data-filter="all" type="button">All</button>
+                <button class="tab-btn" data-filter="high" type="button">High Priority</button>
+                <button class="tab-btn" data-filter="upcoming" type="button">Upcoming</button>
+                <button class="tab-btn" data-filter="completed" type="button">Done</button>
+              </div>
+
+              <div class="app-task-list" id="taskList">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Guide -->
+    <section id="guide" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">User Guide</span>
+          <h2>How to Use Somnior in 3 Steps</h2>
+          <p>A simple workflow designed to get you from overwhelmed to on-schedule in under two minutes.</p>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-step">
+            <div class="step-num">01</div>
+            <h3>Capture &amp; Prioritize</h3>
+            <p>Add your upcoming quizzes, projects, and lab activities with their due dates and priority levels (`High`, `Medium`, `Low`).</p>
+          </div>
+          <div class="guide-step">
+            <div class="step-num">02</div>
+            <h3>Break Into Steps</h3>
+            <p>Click <strong>"Break Into Steps"</strong> on any large assignment to split it into bite-sized subtasks you can finish in one study session.</p>
+          </div>
+          <div class="guide-step">
+            <div class="step-num">03</div>
+            <h3>Check Off &amp; Stay Alert</h3>
+            <p>Complete steps one by one, watch your progress bar fill up, and rely on due-date alarms so nothing slips through the cracks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Pricing</span>
+          <h2>Simple Freemium Model</h2>
+          <p>Free for individual students. Upgrade only when your group needs dedicated collaboration servers.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="plan-name">Student Free</div>
+            <div class="plan-price">₱0 <span>/ month</span></div>
+            <p class="plan-desc">Everything you need to beat procrastination and manage personal deadlines.</p>
+            <ul class="plan-list">
+              <li>✓ Unlimited assignments &amp; subtasks</li>
+              <li>✓ Priority sorting &amp; "Break Into Steps"</li>
+              <li>✓ Due-date reminders &amp; alarms</li>
+              <li>✓ 100% Ad-free &amp; offline-ready</li>
+            </ul>
+            <a href="#demo" class="btn btn-ghost btn-block">Try Free Demo</a>
+          </div>
+
+          <div class="pricing-card pricing-featured">
+            <span class="popular-tag">Collaboration</span>
+            <div class="plan-name">Group Server Pro</div>
+            <div class="plan-price">₱110 <span>/ month</span></div>
+            <p class="plan-desc">Built for thesis teams and class project groups who want shared accountability.</p>
+            <ul class="plan-list">
+              <li>✓ Everything in Student Free</li>
+              <li>✓ Dedicated paid collaboration servers</li>
+              <li>✓ Shared group task boards &amp; progress sync</li>
+              <li>✓ Cloud backup across devices</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-block">Join Early Access</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">The Team</span>
+          <h2>Built by WMSU BSIT Students</h2>
+          <p>Developed at Western Mindanao State University — College of Computing Studies, Department of Information Technology.</p>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="avatar">GP</div>
+            <h3>Gabriel R. Parel</h3>
+            <p class="team-role">Hipster / Planner</p>
+            <p class="team-skill">Key Skill: Critical Thinking • BSIT</p>
+          </div>
+          <div class="team-card">
+            <div class="avatar">JA</div>
+            <h3>Jan Troy S. Algas</h3>
+            <p class="team-role">Hacker / Programmer</p>
+            <p class="team-skill">Key Skill: Problem Solving • BSIT</p>
+          </div>
+          <div class="team-card">
+            <div class="avatar">LJ</div>
+            <h3>Lorenzo M. Javier</h3>
+            <p class="team-role">Hustler / Co-Founder</p>
+            <p class="team-skill">Key Skill: Communication • BSIT</p>
+          </div>
+        </div>
+
+        <div class="mentor-banner">
+          <strong>Current Mentor:</strong> Sir. Salimar Bendanillo Tahil
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Connect -->
+    <section id="contact" class="section">
+      <div class="container contact-box">
+        <div>
+          <span class="eyebrow">Get In Touch</span>
+          <h2>Connect With Somnior</h2>
+          <p>Have feedback on the prototype, want to collaborate, or interested in early access? Reach out through any of our official channels.</p>
+        </div>
+        <div class="social-links">
+          <a href="https://www.facebook.com/profile.php?id=61597373762839" target="_blank" rel="noopener noreferrer" class="social-btn">
+            Facebook Page
+          </a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-btn">
+            GitHub
+          </a>
+          <a href="mailto:somnior.team@gmail.com" class="social-btn social-btn-primary">
+            Email Us (Gmail)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Somnior Logo" class="brand-logo" />
+        <span class="brand-name">Somnior</span>
+      </div>
+      <p class="footer-copy">© 2026 Somnior • WMSU College of Computing Studies (BSIT)</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
